@@ -8,12 +8,6 @@ const doneCol = $("#done");
 var tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 
 $(document).ready(function() {
-    const dissmissedWelcomeAlert = localStorage.getItem("dissmissedWelcomeAlert");
-    if (!dissmissedWelcomeAlert) {
-        alert("Welcome to Task Manager! Click the add (+) button on the 'To Do' column to add a new task. Type some information and drag it to the other columns as needed!");
-        localStorage.setItem("dissmissedWelcomeAlert", true);
-    }
-
     tasks.forEach(function(task) {
         const listGroup = $("<div id='" + task.id + "'" + "class='list-group' draggable='true' ondragstart='drag(event)'>");
         const listGroupItem = $("<div id='item_" + task.id + "'" + "class='list-group-item list-group-item-action'>");
