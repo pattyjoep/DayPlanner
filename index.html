@@ -6,35 +6,37 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-    <link rel="stylesheet" href="css\index_style.css">
+    <link rel="stylesheet" href="css/index_style.css">
     <title>Day Planner</title>
 </head>
 <body>
-    <div class="container-fluid">
-       <nav class="navbar">
-            <span class="navbar-brand">Task Manager</span> 
-            <p id="currentDate" class="card-text current_date"> </p>
-        </nav>
-        <div id="mainRow" class="row main-row">
-            <div id="toDo" class="col" ondrop="drop(event)" ondragover="allowDrop(event)">
-                <nav class="navbar navbar-dark bg-dark mb-2 sticky-top">
-                    <span class="navbar-brand m-auto">To Do</span>  
-                    <button class="add-button">
-                        <i class="fa fa-plus"></i>
+    <div class="app">
+        <header class="app-header">
+            <h1 class="app-title">
+                <i class="fa fa-check-square-o" aria-hidden="true"></i> Task Manager
+            </h1>
+            <p id="currentDate" class="current_date"></p>
+        </header>
+        <main id="mainRow" class="board">
+            <section id="toDo" class="column column--todo" ondrop="drop(event)" ondragover="allowDrop(event)" aria-labelledby="toDoTitle">
+                <header class="column-header">
+                    <h2 id="toDoTitle" class="column-title">To Do</h2>
+                    <button type="button" class="add-button" aria-label="Add task" title="Add task">
+                        <i class="fa fa-plus" aria-hidden="true"></i> New Task
                     </button>
-                </nav>
-            </div>
-            <div id="inProgress" class="col" ondrop="drop(event)" ondragover="allowDrop(event)">
-                <nav class="navbar navbar-dark bg-dark mb-2 sticky-top">
-                    <span class="navbar-brand m-auto">In Progress</span>  
-                </nav>
-            </div>
-            <div id="done" class="col" ondrop="drop(event)" ondragover="allowDrop(event)">
-                <nav class="navbar navbar-dark bg-dark mb-2 sticky-top">
-                    <span class="navbar-brand m-auto">Done</span>  
-                </nav>
-            </div>
-        </div>
+                </header>
+            </section>
+            <section id="inProgress" class="column column--progress" ondrop="drop(event)" ondragover="allowDrop(event)" aria-labelledby="inProgressTitle">
+                <header class="column-header">
+                    <h2 id="inProgressTitle" class="column-title">In Progress</h2>
+                </header>
+            </section>
+            <section id="done" class="column column--done" ondrop="drop(event)" ondragover="allowDrop(event)" aria-labelledby="doneTitle">
+                <header class="column-header">
+                    <h2 id="doneTitle" class="column-title">Done</h2>
+                </header>
+            </section>
+        </main>
     </div>
 </body>
 <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
@@ -42,5 +44,5 @@
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 <script src="lib/moment/moment.js"></script>
-<script src="javascript\index_scripts.js"></script>
+<script src="javascript/index_scripts.js"></script>
 </html>

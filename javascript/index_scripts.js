@@ -9,19 +9,13 @@ var tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 
 $(document).ready(function() {
     const dissmissedWelcomeAlert = localStorage.getItem("dissmissedWelcomeAlert");
-    if (dissmissedWelcomeAlert === "true") {
-       
-    } else {
-        const dissmissedWelcomeAlert = confirm("Welcome to Task Manager! Click the add (+) button on the 'To Do' column to add a new task. Type some information and drag it to the other columns as needed!");
-        if (dissmissedWelcomeAlert === true) {
-            localStorage.setItem("dissmissedWelcomeAlert", true)
-        } else {
-            localStorage.setItem("dissmissedWelcomeAlert", true)
-        };
-    };
+    if (!dissmissedWelcomeAlert) {
+        alert("Welcome to Task Manager! Click the add (+) button on the 'To Do' column to add a new task. Type some information and drag it to the other columns as needed!");
+        localStorage.setItem("dissmissedWelcomeAlert", true);
+    }
 
     tasks.forEach(function(task) {
-        const listGroup = $("<div id='" + task.id + "'" + "class='list-group m-2 text-center' draggable='true' ondragstart='drag(event)'>");
+        const listGroup = $("<div id='" + task.id + "'" + "class='list-group' draggable='true' ondragstart='drag(event)'>");
         const listGroupItem = $("<div id='item_" + task.id + "'" + "class='list-group-item list-group-item-action'>");
         const inputTitle = $("<input id='title_" + task.id + "'" + "onkeyup='editTask(" + task.id + ")" + "' placeholder='Title' />");
         inputTitle.val(task.title)
@@ -29,9 +23,9 @@ $(document).ready(function() {
         textarea.text(task.details)
         const smallText = $("<p id='dateCreated_" + task.id + "'" + "class='added-date'>");
         smallText.text(task.dateCreated);
-        const deleteButton = $("<button class='delete-button' onclick='deleteTask(" + task.id + ")" + "'>");
+        const deleteButton = $("<button type='button' class='delete-button' aria-label='Delete task' title='Delete task' onclick='deleteTask(" + task.id + ")" + "'>");
         const faSave = $("<i class='fa fa-save'></i>");
-        const faDelete = $("<i class='fa fa-trash'></i>");
+        const faDelete = $("<i class='fa fa-trash' aria-hidden='true'></i>");
     
         deleteButton.append(faDelete);
         listGroupItem.append(inputTitle, textarea, smallText, deleteButton);
@@ -66,14 +60,14 @@ $(".add-button").click( () => {
     }
     const idNewTask = idNewTaskArray.join('').toString();
     const currentDate = moment().format('l, h:mm:ss a');
-    const listGroup = $("<div id='" + idNewTask + "'" + "class='list-group m-2 text-center'  draggable='true' ondragstart='drag(event)'>");
+    const listGroup = $("<div id='" + idNewTask + "'" + "class='list-group' draggable='true' ondragstart='drag(event)'>");
     const listGroupItem = $("<div id='item_" + idNewTask + "'" + "class='list-group-item list-group-item-action'>");
     const inputTitle = $("<input id='title_" + idNewTask + "'" + "onkeyup='editTask(" + idNewTask + ")" + "' placeholder='Title' />");
     const textarea = $("<textarea id='details_" + idNewTask + "'" + "onkeyup='editTask(" + idNewTask + ")" + "' placeholder='Details...'>");
     const smallText = $("<p id='dateCreated_" + idNewTask + "'" + "class='added-date'>");
     smallText.text("Created: " + currentDate);
-    const deleteButton = $("<button class='delete-button' onclick='deleteTask(" + idNewTask + ")" + "'>");
-    const faDelete = $("<i class='fa fa-trash'></i>");
+    const deleteButton = $("<button type='button' class='delete-button' aria-label='Delete task' title='Delete task' onclick='deleteTask(" + idNewTask + ")" + "'>");
+    const faDelete = $("<i class='fa fa-trash' aria-hidden='true'></i>");
 
     deleteButton.append(faDelete);
     listGroupItem.append(inputTitle, textarea, smallText, deleteButton);
@@ -143,13 +137,15 @@ function drag(event) {
   
 function drop(event) {
     event.preventDefault();
+    // currentTarget is the column the handler is bound to; target may be a card or input inside it.
+    const column = event.currentTarget;
     var data = event.dataTransfer.getData("text");
     for (let i = 0; i < tasks.length; i++) {
         if (data === tasks[i].id) {
             const index = tasks.findIndex(item => item.id === data);
-            if (event.target.id === "toDo") {
+            if (column.id === "toDo") {
                 tasks[index].status = "toDo"
-            } else if (event.target.id === "inProgress") {
+            } else if (column.id === "inProgress") {
                 tasks[index].status = "inProgress"
             } else {
                 tasks[index].status = "done"
@@ -158,5 +154,5 @@ function drop(event) {
             localStorage.setItem("tasks", JSON.stringify(tasks)); 
         };
     };
-    event.target.appendChild(document.getElementById(data));
+    column.appendChild(document.getElementById(data));
 };
